@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<Application>
+
+  <Header>
+    <Version val="14081.00"/>
+    <WithIsn val="Y"/>
+    <_InternalTask val="N"/>
+    <IsRoot val="N"/>
+    <InIndex val="N"/>
+    <UniqueISNConvState val="12"/>
+  </Header>
+
+  <ProgramsRepository>
+    <Programs>
+      <Task MainProgram="N">
+        <Header Description="EXCELグラフ表示Ｓ" ISN_2="1" LastIsn="1" id="52">
+          <ExecutionRight comp="-1"/>
+          <Resident val="N"/>
+          <SQL val="N"/>
+          <ReturnValue>
+            <ReturnValueAttr/>
+            <TSK_PARAMS val="4"/>
+            <ParametersAttributes>
+              <Attr MgAttr="A"/>
+              <Attr MgAttr="A"/>
+              <Attr MgAttr="A"/>
+              <Attr MgAttr="A"/>
+            </ParametersAttributes>
+          </ReturnValue>
+          <SqlWhereExist val="N"/>
+          <TaskType val="B"/>
+          <External val="N"/>
+          <Offline val="N"/>
+          <FormType val="N"/>
+          <DotNetObjectExists val="N"/>
+          <LastModified _date="735136" _time="50202" date="2013-09-25" time="13:56:42"/>
+        </Header>
+        <ItemIsn val="7"/>
+        <Resource>
+          <Columns>
+            <Column id="1" name="P:Excelファイル名">
+              <PropertyList model="FIELD">
+                <Model attr_obj="FIELD_ALPHA" id="1"/>
+                <Picture id="157" valUnicode="30A"/>
+                <StoredAs id="173" val="1"/>
+                <Size id="174" val="30"/>
+                <_Flip id="194"/>
+              </PropertyList>
+            </Column>
+            <Column id="2" name="P:インポートファイル名">
+              <PropertyList model="FIELD">
+                <Model attr_obj="FIELD_ALPHA" id="1"/>
+                <Picture id="157" valUnicode="20A"/>
+                <StoredAs id="173" val="1"/>
+                <Size id="174" val="20"/>
+                <_Flip id="194"/>
+              </PropertyList>
+            </Column>
+            <Column id="3" name="P:実行関数名">
+              <PropertyList model="FIELD">
+                <Model attr_obj="FIELD_ALPHA" id="1"/>
+                <Picture id="157" valUnicode="20A"/>
+                <StoredAs id="173" val="1"/>
+                <Size id="174" val="20"/>
+                <_Flip id="194"/>
+              </PropertyList>
+            </Column>
+            <Column id="4" name="P:範囲">
+              <PropertyList model="FIELD">
+                <Model attr_obj="FIELD_ALPHA" id="1"/>
+                <Picture id="157" valUnicode="2A"/>
+                <StoredAs id="173" val="1"/>
+                <Size id="174" val="2"/>
+                <_Flip id="194"/>
+              </PropertyList>
+            </Column>
+            <Column id="5" name="V_Excel Application">
+              <PropertyList model="FIELD">
+                <Model attr_obj="FIELD_BLOB" comp="-1" id="1" obj="207"/>
+                <StoredAs id="173" val="29"/>
+                <Size id="174" val="28"/>
+                <DbColumnName id="178"/>
+                <Type id="179"/>
+                <UserType id="180"/>
+              </PropertyList>
+            </Column>
+            <Column id="6" name="V_Excel Worksheet">
+              <PropertyList model="FIELD">
+                <Model attr_obj="FIELD_BLOB" comp="-1" id="1" obj="208"/>
+                <StoredAs id="173" val="29"/>
+                <Size id="174" val="28"/>
+                <DbColumnName id="178"/>
+                <Type id="179"/>
+                <UserType id="180"/>
+                <Instantiation id="279" val="2"/>
+              </PropertyList>
+            </Column>
+            <Column id="7" name="V_Excel Range">
+              <PropertyList model="FIELD">
+                <Model attr_obj="FIELD_BLOB" comp="-1" id="1" obj="209"/>
+                <StoredAs id="173" val="29"/>
+                <Size id="174" val="28"/>
+                <DbColumnName id="178"/>
+                <Type id="179"/>
+                <UserType id="180"/>
+                <Instantiation id="279" val="2"/>
+              </PropertyList>
+            </Column>
+          </Columns>
+        </Resource>
+        <Information>
+          <Key>
+            <Mode val="N"/>
+          </Key>
+          <DB comp="-1"/>
+          <Sort>
+            <CLS val="A"/>
+          </Sort>
+          <ForceRecordDelete DEL="N"/>
+          <EndTaskCondition val="Y"/>
+          <EvaluateEndCondition val="A"/>
+          <InitialMode val="M"/>
+          <Locate Direction="A"/>
+          <Range Direction="A"/>
+          <VarRange/>
+          <TaskProperties>
+            <SelectionTable val="N"/>
+            <ConfirmUpdate CNFU="N"/>
+            <ConfirmCancel val="N"/>
+            <ErrorStrategy val="A"/>
+            <LockingStrategy val="M"/>
+            <CacheStrategy val="T"/>
+            <ForceRecordSuffix val="N"/>
+            <TransactionMode val="P"/>
+            <TransactionBegin val="N"/>
+            <PreloadView val="N"/>
+            <AllowEmptyDataview val="N"/>
+            <KeepCreatedContext val="N"/>
+          </TaskProperties>
+          <SIDE_WIN>
+            <AllowOptions val="N"/>
+            <AllowQuery val="Y"/>
+            <AllowModify val="Y"/>
+            <AllowCreate val="Y"/>
+            <AllowDelete val="Y"/>
+            <AllowLocate val="Y"/>
+            <AllowRange val="Y"/>
+            <AllowIndexChange val="Y"/>
+            <AllowSorting val="Y"/>
+            <AllowIOFiles val="Y"/>
+            <RecordCycle val="Y"/>
+            <AllowEvents val="N"/>
+            <AllowIndexOptimization val="Y"/>
+            <AllowLocationInQuery val="Y"/>
+            <AllowPrintingData val="N"/>
+          </SIDE_WIN>
+          <WIN>
+            <OpenTaskWindow val="N"/>
+            <CloseTaskWindow val="Y"/>
+            <ForegroundWindow val="Y"/>
+            <FlipFld val="N"/>
+            <RefreshTaskWindow ReturnValue="N"/>
+          </WIN>
+          <BOX>
+            <Direction val="V"/>
+          </BOX>
+        </Information>
+        <TaskLogic>
+          <LogicUnit id="2" propagate="78">
+            <Level val="R"/>
+            <Type val="M"/>
+            <FieldID val="1"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="S"/>
+            </Event>
+            <LogicLines>
+              <LogicLine>
+                <DATAVIEW_SRC FlowIsn="2" Type="M">
+                  <Condition val="N"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </DATAVIEW_SRC>
+              </LogicLine>
+              <LogicLine>
+                <Select FieldID="1" FlowIsn="3" id="1">
+                  <Column val="1"/>
+                  <Type val="V"/>
+                  <ExposedToRoute val="N"/>
+                  <IsParameter val="Y"/>
+                  <DIFF_UPDATE val="T"/>
+                  <Condition val="Y"/>
+                  <Modifier val="S"/>
+                  <Direction val="C"/>
+                </Select>
+              </LogicLine>
+              <LogicLine>
+                <Select FieldID="2" FlowIsn="4" id="2">
+                  <Column val="2"/>
+                  <Type val="V"/>
+                  <ExposedToRoute val="N"/>
+                  <IsParameter val="Y"/>
+                  <DIFF_UPDATE val="T"/>
+                  <Condition val="Y"/>
+                  <Modifier val="S"/>
+                  <Direction val="C"/>
+                </Select>
+              </LogicLine>
+              <LogicLine>
+                <Select FieldID="3" FlowIsn="5" id="3">
+                  <Column val="3"/>
+                  <Type val="V"/>
+                  <ExposedToRoute val="N"/>
+                  <IsParameter val="Y"/>
+                  <DIFF_UPDATE val="T"/>
+                  <Condition val="Y"/>
+                  <Modifier val="S"/>
+                  <Direction val="C"/>
+                </Select>
+              </LogicLine>
+              <LogicLine>
+                <Select FieldID="4" FlowIsn="6" id="4">
+                  <Column val="4"/>
+                  <Type val="V"/>
+                  <ExposedToRoute val="N"/>
+                  <IsParameter val="Y"/>
+                  <DIFF_UPDATE val="T"/>
+                  <Condition val="Y"/>
+                  <Modifier val="S"/>
+                  <Direction val="C"/>
+                </Select>
+              </LogicLine>
+              <LogicLine>
+                <Remark FlowIsn="7">
+                  <Type val="0"/>
+                  <Text val=" "/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <Select FieldID="5" FlowIsn="8" id="5">
+                  <Column val="5"/>
+                  <Type val="V"/>
+                  <ExposedToRoute val="N"/>
+                  <IsParameter val="N"/>
+                  <DIFF_UPDATE val="T"/>
+                  <Condition val="Y"/>
+                  <Modifier val="S"/>
+                  <Direction val="C"/>
+                </Select>
+              </LogicLine>
+              <LogicLine>
+                <Select FieldID="6" FlowIsn="9" id="6">
+                  <Column val="6"/>
+                  <Type val="V"/>
+                  <ExposedToRoute val="N"/>
+                  <IsParameter val="N"/>
+                  <DIFF_UPDATE val="T"/>
+                  <Condition val="Y"/>
+                  <Modifier val="S"/>
+                  <Direction val="C"/>
+                </Select>
+              </LogicLine>
+              <LogicLine>
+                <Select FieldID="7" FlowIsn="10" id="7">
+                  <Column val="7"/>
+                  <Type val="V"/>
+                  <ExposedToRoute val="N"/>
+                  <IsParameter val="N"/>
+                  <DIFF_UPDATE val="T"/>
+                  <Condition val="Y"/>
+                  <Modifier val="S"/>
+                  <Direction val="C"/>
+                </Select>
+              </LogicLine>
+            </LogicLines>
+          </LogicUnit>
+          <LogicUnit id="3" propagate="78">
+            <Level val="T"/>
+            <Type val="P"/>
+            <FieldID val="1"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="S"/>
+            </Event>
+            <LogicLines>
+              <LogicLine>
+                <Remark FlowIsn="11">
+                  <Type val="2"/>
+                  <Text val="Excelファイル存在チェック"/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <STP Buttons="O" DefaultButton="1" ERR_LOG_DEF_CHG="N" FlowIsn="12" IMG_DEF_CHG="N" Image="C" Mode="E" TTL_DEF_CHG="N" TXT="Excelファイルが存在しません。管理者に連絡してください" TitleTxt="エラー" VR_DISP="B">
+                  <AppendToErrorLog val="Y"/>
+                  <Condition Exp="1"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </STP>
+              </LogicLine>
+              <LogicLine>
+                <Remark FlowIsn="13">
+                  <Type val="2"/>
+                  <Text val=" "/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <Remark FlowIsn="14">
+                  <Type val="2"/>
+                  <Text val="グラフExcelファイルオープン"/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <Invoke FieldID2="5" FlowIsn="15">
+                  <OperationType val="C"/>
+                  <Event>
+                    <EventType val="N"/>
+                  </Event>
+                  <TaskID comp="-1"/>
+                  <Lock val="N"/>
+                  <Arguments>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="戻り値"/>
+                      <Type val="16393"/>
+                      <VT_Type val="8"/>
+                      <TypeLibrary/>
+                      <ObjectName/>
+                    </Argument>
+                    <Argument>
+                      <Expression val="4"/>
+                      <Skip val="N"/>
+                      <Name val="Filename"/>
+                      <Type val="8"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="UpdateLinks"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="ReadOnly"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Format"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Password"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="WriteResPassword"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="IgnoreReadOnlyRecommended"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Origin"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Delimiter"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Editable"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Notify"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Converter"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="AddToMru"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                  </Arguments>
+                  <MethodName val="Workbooks.Open"/>
+                  <Wait val="Y"/>
+                  <SyncData val="N"/>
+                  <Option val="M"/>
+                  <RetainFocus val="N"/>
+                  <Condition val="Y"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </Invoke>
+              </LogicLine>
+              <LogicLine>
+                <Remark FlowIsn="16">
+                  <Type val="2"/>
+                  <Text val=" "/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <Remark FlowIsn="17">
+                  <Type val="2"/>
+                  <Text val="マクロもしくは関数を実行する"/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <Invoke FieldID2="5" FlowIsn="18">
+                  <OperationType val="C"/>
+                  <Event>
+                    <EventType val="N"/>
+                  </Event>
+                  <TaskID comp="-1"/>
+                  <Lock val="N"/>
+                  <Arguments>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="戻り値"/>
+                      <Type val="12"/>
+                      <VT_Type val="8"/>
+                    </Argument>
+                    <Argument>
+                      <Expression val="3"/>
+                      <Skip val="Y"/>
+                      <Name val="Macro"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Expression val="2"/>
+                      <Skip val="Y"/>
+                      <Name val="Arg1"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Expression val="6"/>
+                      <Skip val="Y"/>
+                      <Name val="Arg2"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg3"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg4"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg5"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg6"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg7"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg8"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg9"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg10"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg11"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg12"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg13"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg14"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg15"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg16"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg17"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg18"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg19"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg20"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg21"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg22"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg23"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg24"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg25"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg26"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg27"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg28"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg29"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                      <Name val="Arg30"/>
+                      <Type val="12"/>
+                      <VT_Type val="10"/>
+                    </Argument>
+                  </Arguments>
+                  <MethodName val="Run"/>
+                  <Wait val="Y"/>
+                  <SyncData val="N"/>
+                  <Option val="M"/>
+                  <RetainFocus val="N"/>
+                  <Condition val="Y"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </Invoke>
+              </LogicLine>
+            </LogicLines>
+          </LogicUnit>
+          <LogicUnit id="4" propagate="78">
+            <Level val="T"/>
+            <Type val="S"/>
+            <FieldID val="1"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="S"/>
+            </Event>
+            <LogicLines>
+              <LogicLine>
+                <Remark FlowIsn="19">
+                  <Type val="2"/>
+                  <Text val="グラフを表示する"/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <Invoke FieldID2="5" FlowIsn="20">
+                  <OperationType val="C"/>
+                  <Event>
+                    <EventType val="N"/>
+                  </Event>
+                  <TaskID comp="-1"/>
+                  <Lock val="N"/>
+                  <Arguments>
+                    <Argument>
+                      <Expression val="5"/>
+                      <Skip val="N"/>
+                      <Name val="値"/>
+                      <Type val="11"/>
+                      <VT_Type val="8"/>
+                    </Argument>
+                  </Arguments>
+                  <PropertyName val="Application.Visible"/>
+                  <Wait val="Y"/>
+                  <SyncData val="N"/>
+                  <Option val="S"/>
+                  <RetainFocus val="N"/>
+                  <Condition val="Y"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </Invoke>
+              </LogicLine>
+            </LogicLines>
+          </LogicUnit>
+        </TaskLogic>
+        <TaskForms>
+          <FormEntry id="1">
+            <PropertyList model="FORM_GUI0">
+              <_Comment id="218"/>
+              <FormName id="311" valUnicode="EXCELグラフ表示Ｓ"/>
+              <_TabbingOrder id="318" val="1"/>
+              <WindowType id="358" val="1"/>
+              <PersistentFormState id="493"/>
+            </PropertyList>
+          </FormEntry>
+        </TaskForms>
+        <Expressions>
+          <Expression id="1">
+            <ExpSyntax val="NOT (FileExist (Trim (Translate ('%GRPPATH%'))&amp;Trim ({0,1})))"/>
+            <ExpAttribute val="B"/>
+          </Expression>
+          <Expression id="2">
+            <ExpSyntax val="Trim (Translate ('%GRTPATH%'))&amp;Trim ({0,2})"/>
+            <ExpAttribute val="A"/>
+          </Expression>
+          <Expression id="3">
+            <ExpSyntax val="Trim ({0,3})"/>
+            <ExpAttribute val="A"/>
+          </Expression>
+          <Expression id="4">
+            <ExpSyntax val="Trim (Translate ('%GRPPATH%'))&amp;Trim ({0,1})"/>
+            <ExpAttribute val="A"/>
+          </Expression>
+          <Expression id="5">
+            <ExpSyntax val="'TRUE'LOG"/>
+            <ExpAttribute val="B"/>
+          </Expression>
+          <Expression id="6">
+            <ExpSyntax val="CndRange ({0,4}&lt;>'',Trim ({0,4}))"/>
+            <ExpAttribute val="A"/>
+          </Expression>
+        </Expressions>
+      </Task>
+    </Programs>
+  </ProgramsRepository>
+
+</Application>

@@ -1,0 +1,3506 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<Application>
+
+  <Header>
+    <Version val="14081.00"/>
+    <WithIsn val="Y"/>
+    <_InternalTask val="N"/>
+    <IsRoot val="N"/>
+    <InIndex val="N"/>
+    <UniqueISNConvState val="12"/>
+  </Header>
+
+  <ProgramsRepository>
+    <Programs>
+      <Task MainProgram="N">
+        <Header Description="科目別振込金額一覧表" ISN_2="1" LastIsn="2" id="1402">
+          <Comment val="04.05.29  murahashi"/>
+          <Public val="ZE_科目別振込金額一覧表"/>
+          <ExecutionRight comp="-1"/>
+          <Resident val="N"/>
+          <SQL val="N"/>
+          <ReturnValue>
+            <ReturnValueAttr/>
+            <ParametersAttributes/>
+          </ReturnValue>
+          <SqlWhereExist val="N"/>
+          <TaskType val="O"/>
+          <External val="Y"/>
+          <Offline val="N"/>
+          <FormType val="N"/>
+          <DotNetObjectExists val="N"/>
+          <LastModified _date="735169" _time="61231" date="2013-10-28" time="17:00:31"/>
+        </Header>
+        <ItemIsn val="2"/>
+        <Resource>
+          <Columns>
+            <Column id="1" name="I:年月">
+              <PropertyList model="FIELD">
+                <Model attr_obj="FIELD_DATE" comp="-1" id="1" obj="80"/>
+                <StoredAs id="173" val="1"/>
+                <Definition id="175" val="2"/>
+              </PropertyList>
+            </Column>
+            <Column id="2" name="ボタン識別">
+              <PropertyList model="FIELD">
+                <Model attr_obj="FIELD_NUMERIC" id="1"/>
+                <Picture id="157" valUnicode="1"/>
+                <GuiDisplay id="158">
+                  <PropertyList model="CTRL_GUI0_EDIT">
+                    <Border id="452" val="Y"/>
+                    <V11Style id="539" val="3"/>
+                  </PropertyList>
+                </GuiDisplay>
+                <GuiDisplayTable id="159">
+                  <PropertyList model="CTRL_GUI0_EDIT">
+                    <Border id="452" val="Y"/>
+                    <V11Style id="539" val="3"/>
+                  </PropertyList>
+                </GuiDisplayTable>
+                <NullValue id="167" val="0"/>
+                <StoredAs id="173" val="1"/>
+                <Definition id="175" val="2"/>
+                <_Dec id="181"/>
+                <_Whole id="182" val="1"/>
+                <_Negative id="192"/>
+              </PropertyList>
+            </Column>
+          </Columns>
+        </Resource>
+        <Information>
+          <Key>
+            <Mode val="N"/>
+          </Key>
+          <DB comp="-1"/>
+          <Sort>
+            <CLS val="A"/>
+          </Sort>
+          <ForceRecordDelete DEL="N"/>
+          <EndTaskCondition Exp="2"/>
+          <EvaluateEndCondition val="I"/>
+          <InitialMode val="M"/>
+          <Locate Direction="A"/>
+          <Range Direction="A"/>
+          <VarRange/>
+          <TaskProperties>
+            <SelectionTable val="N"/>
+            <ConfirmUpdate CNFU="N"/>
+            <ConfirmCancel val="N"/>
+            <ErrorStrategy val="A"/>
+            <LockingStrategy val="M"/>
+            <CacheStrategy val="N"/>
+            <ForceRecordSuffix val="N"/>
+            <TransactionMode val="P"/>
+            <TransactionBegin val="N"/>
+            <PreloadView val="N"/>
+            <AllowEmptyDataview val="N"/>
+            <KeepCreatedContext val="N"/>
+          </TaskProperties>
+          <SIDE_WIN>
+            <AllowOptions val="N"/>
+            <AllowQuery val="Y"/>
+            <AllowModify val="Y"/>
+            <AllowCreate val="Y"/>
+            <AllowDelete val="Y"/>
+            <AllowLocate val="Y"/>
+            <AllowRange val="Y"/>
+            <AllowIndexChange val="Y"/>
+            <AllowSorting val="Y"/>
+            <AllowIOFiles val="Y"/>
+            <RecordCycle val="Y"/>
+            <AllowEvents val="Y"/>
+            <AllowIndexOptimization val="Y"/>
+            <AllowLocationInQuery val="Y"/>
+            <AllowPrintingData val="N"/>
+          </SIDE_WIN>
+          <WIN>
+            <OpenTaskWindow val="Y"/>
+            <CloseTaskWindow val="Y"/>
+            <ForegroundWindow val="Y"/>
+            <FlipFld val="N"/>
+            <RefreshTaskWindow ReturnValue="N"/>
+          </WIN>
+          <BOX>
+            <Direction val="V"/>
+          </BOX>
+        </Information>
+        <TaskLogic>
+          <LogicUnit id="2" propagate="78">
+            <Level val="R"/>
+            <Type val="M"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="S"/>
+            </Event>
+            <LogicLines>
+              <LogicLine>
+                <DATAVIEW_SRC FlowIsn="2" Type="M">
+                  <Condition val="N"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </DATAVIEW_SRC>
+              </LogicLine>
+              <LogicLine>
+                <Select FieldID="1" FlowIsn="3" id="1">
+                  <Column val="1"/>
+                  <Type val="V"/>
+                  <ExposedToRoute val="N"/>
+                  <IsParameter val="N"/>
+                  <_DitIndexForToolkit val="2"/>
+                  <DIFF_UPDATE val="T"/>
+                  <Condition val="Y"/>
+                  <Modifier val="S"/>
+                  <Direction val="C"/>
+                </Select>
+              </LogicLine>
+              <LogicLine>
+                <STP Buttons="O" DefaultButton="1" ERR_LOG_DEF_CHG="N" FlowIsn="4" IMG_DEF_CHG="N" Image="C" Mode="E" TTL_DEF_CHG="N" TXT="年月を指定してください" TitleTxt="エラー" VR_DISP="B">
+                  <AppendToErrorLog val="Y"/>
+                  <Condition Exp="3"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </STP>
+              </LogicLine>
+              <LogicLine>
+                <Remark FlowIsn="5">
+                  <Type val="2"/>
+                  <Text val=" "/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <Select FieldID="2" FlowIsn="6" id="2">
+                  <Column val="2"/>
+                  <Type val="V"/>
+                  <ExposedToRoute val="N"/>
+                  <IsParameter val="N"/>
+                  <DIFF_UPDATE val="T"/>
+                  <Condition val="Y"/>
+                  <Modifier val="S"/>
+                  <Direction val="C"/>
+                </Select>
+              </LogicLine>
+              <LogicLine>
+                <CallTask FlowIsn="7">
+                  <OperationType val="P"/>
+                  <Event>
+                    <EventType val="N"/>
+                  </Event>
+                  <TaskID comp="-1" obj="39"/>
+                  <Lock val="N"/>
+                  <Arguments>
+                    <Argument>
+                      <Variable val="2"/>
+                      <Skip val="N"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                    </Argument>
+                  </Arguments>
+                  <SyncData val="N"/>
+                  <RetainFocus val="N"/>
+                  <Condition val="Y"/>
+                  <Modifier val="S"/>
+                  <Direction val="F"/>
+                </CallTask>
+              </LogicLine>
+            </LogicLines>
+          </LogicUnit>
+          <LogicUnit id="3" propagate="78">
+            <Level val="T"/>
+            <Type val="P"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="S"/>
+            </Event>
+            <LogicLines>
+              <LogicLine>
+                <RaiseEvent FlowIsn="8">
+                  <Event>
+                    <EventType val="U"/>
+                    <Parent val="32768"/>
+                    <PublicObject comp="-1" obj="2"/>
+                  </Event>
+                  <Wait val="89"/>
+                  <Condition val="Y"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </RaiseEvent>
+              </LogicLine>
+              <LogicLine>
+                <CallTask FlowIsn="9">
+                  <OperationType val="P"/>
+                  <Event>
+                    <EventType val="N"/>
+                  </Event>
+                  <TaskID comp="-1" obj="31"/>
+                  <Lock val="N"/>
+                  <Arguments>
+                    <Argument>
+                      <Skip val="Y"/>
+                    </Argument>
+                  </Arguments>
+                  <SyncData val="N"/>
+                  <RetainFocus val="N"/>
+                  <Condition val="Y"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </CallTask>
+              </LogicLine>
+              <LogicLine>
+                <CallTask FlowIsn="10">
+                  <OperationType val="P"/>
+                  <Event>
+                    <EventType val="N"/>
+                  </Event>
+                  <TaskID comp="-1" obj="39"/>
+                  <Lock val="N"/>
+                  <Arguments>
+                    <Argument>
+                      <Skip val="Y"/>
+                    </Argument>
+                    <Argument>
+                      <Skip val="Y"/>
+                    </Argument>
+                  </Arguments>
+                  <SyncData val="N"/>
+                  <RetainFocus val="N"/>
+                  <Condition val="Y"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </CallTask>
+              </LogicLine>
+              <LogicLine>
+                <Remark FlowIsn="11">
+                  <Type val="2"/>
+                  <Text val=" "/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <Remark FlowIsn="12">
+                  <Type val="2"/>
+                  <Text val=" "/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <Remark FlowIsn="13">
+                  <Type val="2"/>
+                  <Text val="【履歴】"/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <Remark FlowIsn="14">
+                  <Type val="2"/>
+                  <Text val="02.09.27    村橋"/>
+                </Remark>
+              </LogicLine>
+              <LogicLine>
+                <Remark FlowIsn="15">
+                  <Type val="2"/>
+                  <Text val="入力可能な科目の項目を２つ追加した為､印刷項目も追加"/>
+                </Remark>
+              </LogicLine>
+            </LogicLines>
+          </LogicUnit>
+          <LogicUnit id="4" propagate="78">
+            <Level val="R"/>
+            <Type val="S"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="S"/>
+            </Event>
+            <LogicLines>
+              <LogicLine>
+                <CallTask FlowIsn="16">
+                  <OperationType val="T"/>
+                  <Event>
+                    <EventType val="N"/>
+                  </Event>
+                  <TaskID comp="-1" obj="2"/>
+                  <Lock val="Y"/>
+                  <SyncData val="N"/>
+                  <RetainFocus val="N"/>
+                  <Condition Exp="2"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </CallTask>
+              </LogicLine>
+            </LogicLines>
+          </LogicUnit>
+          <LogicUnit id="5" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="2"/>
+            </Event>
+            <LogicLines>
+              <LogicLine>
+                <CallTask FlowIsn="17">
+                  <OperationType val="P"/>
+                  <Event>
+                    <EventType val="N"/>
+                  </Event>
+                  <TaskID comp="-1" obj="25"/>
+                  <Lock val="N"/>
+                  <Arguments>
+                    <Argument>
+                      <Expression val="1"/>
+                      <Skip val="N"/>
+                    </Argument>
+                  </Arguments>
+                  <Wait val="Y"/>
+                  <SyncData val="N"/>
+                  <RetainFocus val="N"/>
+                  <Condition val="Y"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </CallTask>
+              </LogicLine>
+            </LogicLines>
+          </LogicUnit>
+          <LogicUnit id="6" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="1"/>
+            </Event>
+            <LogicLines>
+              <LogicLine>
+                <RaiseEvent FlowIsn="18">
+                  <Event>
+                    <EventType val="I"/>
+                    <InternalEventID val="393"/>
+                  </Event>
+                  <Wait val="78"/>
+                  <Condition val="Y"/>
+                  <Modifier val="B"/>
+                  <Direction val="C"/>
+                </RaiseEvent>
+              </LogicLine>
+            </LogicLines>
+          </LogicUnit>
+          <LogicUnit id="7" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="4"/>
+            </Event>
+          </LogicUnit>
+          <LogicUnit id="8" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="5"/>
+            </Event>
+          </LogicUnit>
+          <LogicUnit id="9" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="6"/>
+            </Event>
+          </LogicUnit>
+          <LogicUnit id="10" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="7"/>
+            </Event>
+          </LogicUnit>
+          <LogicUnit id="11" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="8"/>
+            </Event>
+          </LogicUnit>
+          <LogicUnit id="12" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="9"/>
+            </Event>
+          </LogicUnit>
+          <LogicUnit id="13" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="10"/>
+            </Event>
+          </LogicUnit>
+          <LogicUnit id="14" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="11"/>
+            </Event>
+          </LogicUnit>
+          <LogicUnit id="15" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="12"/>
+            </Event>
+          </LogicUnit>
+          <LogicUnit id="16" propagate="78">
+            <Level val="H"/>
+            <Type val="U"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="U"/>
+              <Parent val="32768"/>
+              <PublicObject comp="-1" obj="13"/>
+            </Event>
+          </LogicUnit>
+          <LogicUnit id="17" propagate="78">
+            <Level val="M"/>
+            <Scope val="S"/>
+            <EngineDirective val="S"/>
+            <ShowMessage val="Y"/>
+            <Condition val="89"/>
+            <Event>
+              <EventType val="S"/>
+            </Event>
+          </LogicUnit>
+        </TaskLogic>
+        <TaskForms>
+          <FormEntry _last_isn="4" _last_test_id="11" id="1">
+            <PropertyList model="FORM_GUI0">
+              <Model comp="-1" id="1" obj="166"/>
+              <_Comment id="218"/>
+              <FormName id="311" valUnicode="科目別振込金額一覧表"/>
+              <_TabbingOrder id="318" val="1"/>
+              <WindowType id="358" val="1"/>
+              <PersistentFormState id="493"/>
+            </PropertyList>
+            <Control _test_id="2" id="1">
+              <PropertyList model="CTRL_GUI0_STATIC">
+                <Text id="19" valUnicode="年月"/>
+                <X id="21" val="232"/>
+                <Y id="22" val="16"/>
+                <Width id="23" val="16"/>
+                <Height id="24" val="10"/>
+                <Font id="50" val="116"/>
+                <Color id="51" val="115"/>
+                <Visible id="61"/>
+                <_VerticalScroll id="73"/>
+                <LineWidth id="76"/>
+                <_Orientation id="143"/>
+              </PropertyList>
+            </Control>
+            <Control PDOD="128" _test_id="4" id="2">
+              <PropertyList model="CTRL_GUI0_EDIT">
+                <Model comp="-1" id="1" obj="171"/>
+                <X id="21" val="256"/>
+                <Y id="22" val="16"/>
+                <Width id="23" val="22"/>
+                <Height id="24" val="10"/>
+                <Data FieldID="1" id="43"/>
+                <Visible id="61"/>
+                <HorizontalAlignment id="65" val="2"/>
+                <Format id="82" valUnicode="YY-MMAZ"/>
+                <_Orientation id="143"/>
+                <TabOrder id="314" val="1"/>
+                <AllowParking id="315" val="Y"/>
+                <AllowedDirection id="317" val="1"/>
+                <Border id="452" val="Y"/>
+                <V11Style id="539" val="4"/>
+              </PropertyList>
+            </Control>
+            <Control _test_id="6" id="3">
+              <PropertyList model="CTRL_GUI0_STATIC">
+                <Text id="19" valUnicode="Ｂ４用紙をプリンタにセットしプリンタの用紙設定で"/>
+                <X id="21" val="280"/>
+                <Y id="22" val="296"/>
+                <Width id="23" val="192"/>
+                <Height id="24" val="8"/>
+                <Font id="50" val="116"/>
+                <Color id="51" val="112"/>
+                <Visible id="61"/>
+                <_VerticalScroll id="73"/>
+                <LineWidth id="76"/>
+                <_Orientation id="143"/>
+              </PropertyList>
+            </Control>
+            <Control _test_id="7" id="4">
+              <PropertyList model="CTRL_GUI0_STATIC">
+                <Text id="19" valUnicode="Ｂ４・横を指定してから「開始」を押して下さい"/>
+                <X id="21" val="280"/>
+                <Y id="22" val="304"/>
+                <Width id="23" val="176"/>
+                <Height id="24" val="8"/>
+                <Font id="50" val="116"/>
+                <Color id="51" val="112"/>
+                <Visible id="61"/>
+                <_VerticalScroll id="73"/>
+                <LineWidth id="76"/>
+                <_Orientation id="143"/>
+              </PropertyList>
+            </Control>
+          </FormEntry>
+        </TaskForms>
+        <Expressions>
+          <Expression id="1">
+            <ExpSyntax val="'科目別振込金額一覧表'"/>
+            <ExpAttribute val="A"/>
+          </Expression>
+          <Expression id="2">
+            <ExpSyntax val="{0,2}=1"/>
+            <ExpAttribute val="B"/>
+          </Expression>
+          <Expression id="3">
+            <ExpSyntax val="{0,1}=0"/>
+            <ExpAttribute val="B"/>
+          </Expression>
+        </Expressions>
+        <Task MainProgram="N">
+          <Header Description="印刷処理" ISN_2="2" id="1402">
+            <ExecutionRight comp="-1"/>
+            <Resident val="N"/>
+            <SQL val="N"/>
+            <ReturnValue>
+              <ReturnValueAttr/>
+              <ParametersAttributes/>
+            </ReturnValue>
+            <SqlWhereExist val="N"/>
+            <TaskType val="B"/>
+            <External val="N"/>
+            <FormType val="N"/>
+            <DotNetObjectExists val="N"/>
+            <LastModified _date="735169" _time="61231" date="2013-10-28" time="17:00:31"/>
+          </Header>
+          <ItemIsn val="38"/>
+          <Resource>
+            <DB id="1">
+              <DataObject comp="-1" obj="3"/>
+              <Access val="R"/>
+              <Share val="W"/>
+              <Open val="N"/>
+              <Cache val="N"/>
+              <IdentifyRowModifications val="84"/>
+            </DB>
+            <DB id="2">
+              <DataObject comp="-1" obj="575"/>
+              <Access val="R"/>
+              <Share val="W"/>
+              <Open val="N"/>
+              <Cache val="N"/>
+              <IdentifyRowModifications val="84"/>
+            </DB>
+            <IO id="1">
+              <Description val="科目別振込金額一覧表"/>
+              <OpenPrintDialog val="N"/>
+              <PaperSize val="68"/>
+              <Format val="P"/>
+              <Media val="G"/>
+              <Access val="W"/>
+              <MACH val="Printer1"/>
+              <Copies val="1"/>
+              <Orientation val="L"/>
+              <PrintPreview val="N"/>
+              <PDF val="N"/>
+              <PrintingAllowed val="Y"/>
+              <ContentCopyingAllowed val="Y"/>
+              <ChangesAllowed val="Y"/>
+              <PageLayoutAllowed val="Y"/>
+              <Vis2LogTranslation val="N"/>
+              <FlipLines val="N"/>
+            </IO>
+            <Columns>
+              <Column id="1" name="支払金額(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="2" name="買掛金(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="3" name="未払金(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="4" name="雑費(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="5" name="厚生費(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="6" name="仮払消費税(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="7" name="地代家賃(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="8" name="預り金(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="9" name="立替金(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="10" name="長期借入金(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="11" name="支払利息(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="12" name="雑給(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="13" name="交際費(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="14" name="例外1(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="15" name="例外2(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+              <Column id="16" name="例外3(合計)">
+                <PropertyList model="FIELD">
+                  <Model attr_obj="FIELD_NUMERIC" comp="-1" id="1" obj="38"/>
+                  <StoredAs id="173" val="1"/>
+                  <Definition id="175" val="2"/>
+                </PropertyList>
+              </Column>
+            </Columns>
+          </Resource>
+          <Information>
+            <Key>
+              <Column val="1"/>
+              <Mode val="N"/>
+            </Key>
+            <DB comp="-1" obj="575"/>
+            <Sort>
+              <CLS val="A"/>
+            </Sort>
+            <ForceRecordDelete DEL="N"/>
+            <EndTaskCondition val="N"/>
+            <EvaluateEndCondition val="B"/>
+            <InitialMode val="E"/>
+            <Locate Direction="A"/>
+            <Range Direction="A"/>
+            <VarRange LastIsn="2"/>
+            <TaskProperties>
+              <SelectionTable val="N"/>
+              <ConfirmUpdate CNFU="N"/>
+              <ConfirmCancel val="N"/>
+              <ErrorStrategy val="A"/>
+              <LockingStrategy val="M"/>
+              <CacheStrategy val="N"/>
+              <ForceRecordSuffix val="N"/>
+              <TransactionMode val="P"/>
+              <TransactionBegin val="N"/>
+              <PreloadView val="N"/>
+              <AllowEmptyDataview val="N"/>
+              <KeepCreatedContext val="N"/>
+            </TaskProperties>
+            <SIDE_WIN>
+              <AllowOptions val="N"/>
+              <AllowQuery val="Y"/>
+              <AllowModify val="N"/>
+              <AllowCreate val="N"/>
+              <AllowDelete val="N"/>
+              <AllowLocate val="Y"/>
+              <AllowRange val="Y"/>
+              <AllowIndexChange val="Y"/>
+              <AllowSorting val="Y"/>
+              <AllowIOFiles val="Y"/>
+              <RecordCycle val="Y"/>
+              <AllowEvents val="N"/>
+              <AllowIndexOptimization val="Y"/>
+              <AllowLocationInQuery val="Y"/>
+              <AllowPrintingData val="N"/>
+            </SIDE_WIN>
+            <WIN>
+              <OpenTaskWindow val="N"/>
+              <CloseTaskWindow val="Y"/>
+              <ForegroundWindow val="Y"/>
+              <FlipFld val="N"/>
+              <RefreshTaskWindow ReturnValue="N"/>
+            </WIN>
+            <BOX>
+              <Direction val="V"/>
+            </BOX>
+          </Information>
+          <TaskLogic>
+            <LogicUnit id="2" propagate="78">
+              <Level val="R"/>
+              <Type val="M"/>
+              <Scope val="S"/>
+              <EngineDirective val="S"/>
+              <ShowMessage val="Y"/>
+              <Condition val="89"/>
+              <Event>
+                <EventType val="S"/>
+              </Event>
+              <LogicLines>
+                <LogicLine>
+                  <DATAVIEW_SRC FlowIsn="2" IDX="2" Type="M">
+                    <Condition val="N"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </DATAVIEW_SRC>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="1" FlowIsn="3" id="1">
+                    <Column val="1"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <Range MAX="2" MIN="2"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="2" FlowIsn="4" id="2">
+                    <Column val="2"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <INT_RCMP_INFO>
+                      <v>24</v>
+                    </INT_RCMP_INFO>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="3" FlowIsn="5" id="3">
+                    <Column val="3"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="4" FlowIsn="6" id="4">
+                    <Column val="4"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="5" FlowIsn="7" id="5">
+                    <Column val="5"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="6" FlowIsn="8" id="6">
+                    <Column val="6"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="7" FlowIsn="9" id="7">
+                    <Column val="7"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="8" FlowIsn="10" id="8">
+                    <Column val="8"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="9" FlowIsn="11" id="9">
+                    <Column val="9"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="10" FlowIsn="12" id="10">
+                    <Column val="10"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="11" FlowIsn="13" id="11">
+                    <Column val="11"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="12" FlowIsn="14" id="12">
+                    <Column val="12"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="13" FlowIsn="15" id="13">
+                    <Column val="13"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="14" FlowIsn="16" id="14">
+                    <Column val="14"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="15" FlowIsn="17" id="15">
+                    <Column val="15"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="16" FlowIsn="18" id="16">
+                    <Column val="16"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="17" FlowIsn="19" id="17">
+                    <Column val="17"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="18" FlowIsn="20" id="18">
+                    <Column val="18"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="19" FlowIsn="21" id="19">
+                    <Column val="19"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="20" FlowIsn="22" id="20">
+                    <Column val="20"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Remark FlowIsn="23">
+                    <Type val="0"/>
+                    <Text val=" "/>
+                  </Remark>
+                </LogicLine>
+                <LogicLine>
+                  <LNK Direction="A" EVL_CND="R" FlowIsn="24" Key="1" Mode="R" SortType="27" VIEW="21" VIEWS="2">
+                    <DB comp="-1" obj="3"/>
+                    <Condition val="Y"/>
+                  </LNK>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="21" FlowIsn="25" id="21">
+                    <Column val="1"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <Locate MAX="3" MIN="3"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="22" FlowIsn="26" id="22">
+                    <Column val="2"/>
+                    <Type val="R"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <END_LINK FlowIsn="27"/>
+                </LogicLine>
+                <LogicLine>
+                  <Remark FlowIsn="28">
+                    <Type val="0"/>
+                    <Text val=" "/>
+                  </Remark>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="23" FlowIsn="29" id="23">
+                    <Column val="1"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="24" FlowIsn="30" id="24">
+                    <Column val="2"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="25" FlowIsn="31" id="25">
+                    <Column val="3"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="26" FlowIsn="32" id="26">
+                    <Column val="4"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="27" FlowIsn="33" id="27">
+                    <Column val="5"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="28" FlowIsn="34" id="28">
+                    <Column val="6"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="29" FlowIsn="35" id="29">
+                    <Column val="7"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="30" FlowIsn="36" id="30">
+                    <Column val="8"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="31" FlowIsn="37" id="31">
+                    <Column val="9"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="32" FlowIsn="38" id="32">
+                    <Column val="10"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="33" FlowIsn="39" id="33">
+                    <Column val="11"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="34" FlowIsn="40" id="34">
+                    <Column val="12"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="35" FlowIsn="41" id="35">
+                    <Column val="13"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="36" FlowIsn="42" id="36">
+                    <Column val="14"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="37" FlowIsn="43" id="37">
+                    <Column val="15"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+                <LogicLine>
+                  <Select FieldID="38" FlowIsn="44" id="38">
+                    <Column val="16"/>
+                    <Type val="V"/>
+                    <ExposedToRoute val="N"/>
+                    <IsParameter val="N"/>
+                    <DIFF_UPDATE val="T"/>
+                    <Condition val="Y"/>
+                    <Modifier val="S"/>
+                    <Direction val="C"/>
+                  </Select>
+                </LogicLine>
+              </LogicLines>
+            </LogicUnit>
+            <LogicUnit id="3" propagate="78">
+              <Level val="T"/>
+              <Type val="P"/>
+              <Scope val="S"/>
+              <EngineDirective val="S"/>
+              <ShowMessage val="Y"/>
+              <Condition val="89"/>
+              <Event>
+                <EventType val="S"/>
+              </Event>
+              <LogicLines>
+                <LogicLine>
+                  <Remark FlowIsn="45">
+                    <Type val="2"/>
+                    <Text val="ｱﾎﾞｰﾄ=No"/>
+                  </Remark>
+                </LogicLine>
+                <LogicLine>
+                  <Remark FlowIsn="46">
+                    <Type val="2"/>
+                    <Text val=" "/>
+                  </Remark>
+                </LogicLine>
+                <LogicLine>
+                  <Remark FlowIsn="47">
+                    <Type val="2"/>
+                    <Text val="&lt;砂時計指定>"/>
+                  </Remark>
+                </LogicLine>
+                <LogicLine>
+                  <Evaluate FlowIsn="48">
+                    <Expression val="1"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Evaluate>
+                </LogicLine>
+                <LogicLine>
+                  <Remark FlowIsn="49">
+                    <Type val="2"/>
+                    <Text val=" "/>
+                  </Remark>
+                </LogicLine>
+                <LogicLine>
+                  <FormIO FlowIsn="50">
+                    <OperationType val="O"/>
+                    <Page val="T"/>
+                    <IODeviceInfo>
+                      <IoDeviceIndex val="1"/>
+                    </IODeviceInfo>
+                    <FormEntryInfo>
+                      <FormEntryIndex val="2"/>
+                    </FormEntryInfo>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </FormIO>
+                </LogicLine>
+              </LogicLines>
+            </LogicUnit>
+            <LogicUnit id="4" propagate="78">
+              <Level val="T"/>
+              <Type val="S"/>
+              <Scope val="S"/>
+              <EngineDirective val="S"/>
+              <ShowMessage val="Y"/>
+              <Condition val="89"/>
+              <Event>
+                <EventType val="S"/>
+              </Event>
+              <LogicLines>
+                <LogicLine>
+                  <FormIO FlowIsn="51">
+                    <OperationType val="O"/>
+                    <Page val="A"/>
+                    <IODeviceInfo>
+                      <IoDeviceIndex val="1"/>
+                    </IODeviceInfo>
+                    <FormEntryInfo>
+                      <FormEntryIndex val="5"/>
+                    </FormEntryInfo>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </FormIO>
+                </LogicLine>
+                <LogicLine>
+                  <Remark FlowIsn="52">
+                    <Type val="2"/>
+                    <Text val=" "/>
+                  </Remark>
+                </LogicLine>
+                <LogicLine>
+                  <Remark FlowIsn="53">
+                    <Type val="2"/>
+                    <Text val="&lt;砂時計解除>"/>
+                  </Remark>
+                </LogicLine>
+                <LogicLine>
+                  <Evaluate FlowIsn="54">
+                    <Expression val="20"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Evaluate>
+                </LogicLine>
+              </LogicLines>
+            </LogicUnit>
+            <LogicUnit id="5" propagate="78">
+              <Level val="R"/>
+              <Type val="S"/>
+              <Scope val="S"/>
+              <EngineDirective val="S"/>
+              <ShowMessage val="Y"/>
+              <Condition val="89"/>
+              <Event>
+                <EventType val="S"/>
+              </Event>
+              <LogicLines>
+                <LogicLine>
+                  <Update FlowIsn="55">
+                    <FieldID val="23"/>
+                    <WithValue val="4"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="56">
+                    <FieldID val="24"/>
+                    <WithValue val="5"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="57">
+                    <FieldID val="25"/>
+                    <WithValue val="6"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="58">
+                    <FieldID val="26"/>
+                    <WithValue val="7"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="59">
+                    <FieldID val="27"/>
+                    <WithValue val="8"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="60">
+                    <FieldID val="28"/>
+                    <WithValue val="9"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="61">
+                    <FieldID val="29"/>
+                    <WithValue val="10"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="62">
+                    <FieldID val="30"/>
+                    <WithValue val="11"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="63">
+                    <FieldID val="31"/>
+                    <WithValue val="12"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="64">
+                    <FieldID val="32"/>
+                    <WithValue val="13"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="65">
+                    <FieldID val="33"/>
+                    <WithValue val="14"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="66">
+                    <FieldID val="34"/>
+                    <WithValue val="15"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="67">
+                    <FieldID val="36"/>
+                    <WithValue val="16"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="68">
+                    <FieldID val="37"/>
+                    <WithValue val="17"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Update FlowIsn="69">
+                    <FieldID val="38"/>
+                    <WithValue val="18"/>
+                    <Incremental val="N"/>
+                    <ForcedUpdate val="Y"/>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </Update>
+                </LogicLine>
+                <LogicLine>
+                  <Remark FlowIsn="70">
+                    <Type val="2"/>
+                    <Text val=" "/>
+                  </Remark>
+                </LogicLine>
+                <LogicLine>
+                  <FormIO FlowIsn="71">
+                    <OperationType val="O"/>
+                    <Page val="A"/>
+                    <IODeviceInfo>
+                      <IoDeviceIndex val="1"/>
+                    </IODeviceInfo>
+                    <FormEntryInfo>
+                      <FormEntryIndex val="3"/>
+                    </FormEntryInfo>
+                    <Condition Exp="19"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </FormIO>
+                </LogicLine>
+                <LogicLine>
+                  <FormIO FlowIsn="72">
+                    <OperationType val="O"/>
+                    <Page val="A"/>
+                    <IODeviceInfo>
+                      <IoDeviceIndex val="1"/>
+                    </IODeviceInfo>
+                    <FormEntryInfo>
+                      <FormEntryIndex val="4"/>
+                    </FormEntryInfo>
+                    <Condition val="Y"/>
+                    <Modifier val="B"/>
+                    <Direction val="C"/>
+                  </FormIO>
+                </LogicLine>
+              </LogicLines>
+            </LogicUnit>
+          </TaskLogic>
+          <TaskForms>
+            <FormEntry id="1">
+              <PropertyList model="FORM_GUI0">
+                <Width id="23" val="360"/>
+                <Height id="24" val="192"/>
+                <Font id="50" val="8"/>
+                <BorderStyle id="64" val="3"/>
+                <_Comment id="218"/>
+                <FormName id="311" valUnicode="印刷処理"/>
+                <_TabbingOrder id="318" val="1"/>
+                <WindowType id="358" val="1"/>
+                <PersistentFormState id="493"/>
+              </PropertyList>
+            </FormEntry>
+          </TaskForms>
+          <TaskForms>
+            <FormEntry CLSS="1" _last_isn="40" _last_test_id="81" id="2">
+              <PropertyList model="FORM_GUI1">
+                <Model comp="-1" id="1" obj="170"/>
+                <Area id="17" val="H"/>
+                <Width id="23" val="3550"/>
+                <Height id="24" val="200"/>
+                <GridX id="38" val="3"/>
+                <GridY id="39" val="3"/>
+                <_Comment id="218"/>
+                <FormName id="311" valUnicode="ヘッダ"/>
+              </PropertyList>
+              <Control PDOD="128" _test_id="2" id="1">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="1" Parent="1"/>
+                  </Model>
+                  <X id="21" val="250"/>
+                  <Width id="23" val="185"/>
+                  <Height id="24" val="42"/>
+                  <Data FieldID="1" Parent="1" id="43"/>
+                  <Font id="50" val="167"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <Format id="82" valUnicode="YY年MM月"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="24" id="2">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="科目別振込金額一覧表"/>
+                  <X id="21" val="535"/>
+                  <Width id="23" val="450"/>
+                  <Height id="24" val="42"/>
+                  <Font id="50" val="167"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="4" id="3">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="発行日"/>
+                  <X id="21" val="3000"/>
+                  <Width id="23" val="111"/>
+                  <Height id="24" val="42"/>
+                  <Font id="50" val="115"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="39" id="4">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <X id="21" val="3131"/>
+                  <Width id="23" val="148"/>
+                  <Height id="24" val="42"/>
+                  <Data Exp="21" id="43"/>
+                  <Font id="50" val="115"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="YY-MM-DD"/>
+                  <Attribute id="83" val="68"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="6" id="5">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="ページ"/>
+                  <X id="21" val="3319"/>
+                  <Width id="23" val="111"/>
+                  <Height id="24" val="42"/>
+                  <Font id="50" val="115"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="1" _test_id="26" id="6">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <X id="21" val="3432"/>
+                  <Width id="23" val="74"/>
+                  <Height id="24" val="42"/>
+                  <Data Exp="22" id="43"/>
+                  <Font id="50" val="115"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="3"/>
+                  <Format id="82" valUnicode="4"/>
+                  <Attribute id="83" val="78"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="10" id="7">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="250"/>
+                  <Y1 id="22" val="100"/>
+                  <Y2 id="24" val="100"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="41" id="8">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="250"/>
+                  <Y1 id="22" val="100"/>
+                  <X2 id="23" val="3184"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="28" id="9">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="661"/>
+                  <Y1 id="22" val="100"/>
+                  <Y2 id="24" val="100"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="12" id="10">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="867"/>
+                  <Y1 id="22" val="100"/>
+                  <Y2 id="24" val="100"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="36" id="11">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3434"/>
+                  <Y1 id="22" val="100"/>
+                  <Y2 id="24" val="100"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="14" id="12">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="借  方  科  目"/>
+                  <X id="21" val="877"/>
+                  <Y id="22" val="110"/>
+                  <Width id="23" val="2547"/>
+                  <Height id="24" val="34"/>
+                  <Font id="50" val="165"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="30" id="13">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="250"/>
+                  <Y1 id="22" val="152"/>
+                  <X2 id="23" val="3184"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="34" id="14">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1073"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="3" id="15">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1278"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="7" id="16">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1453"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="11" id="17">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1627"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="15" id="18">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1803"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="19" id="19">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1977"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="23" id="20">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2151"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="27" id="21">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2325"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="31" id="22">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2501"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="35" id="23">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2675"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="42" id="24">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2849"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="18" id="25">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3044"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="43" id="26">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3239"/>
+                  <Y1 id="22" val="152"/>
+                  <Y2 id="24" val="48"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="16" id="27">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="担当"/>
+                  <X id="21" val="260"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="391"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="37" id="28">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="支払金額"/>
+                  <X id="21" val="691"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="146"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="22" id="29">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="買掛金"/>
+                  <X id="21" val="897"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="146"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="1" id="30">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="未払金"/>
+                  <X id="21" val="1103"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="146"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="5" id="31">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="雑費"/>
+                  <X id="21" val="1286"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="160"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="9" id="32">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="厚生費"/>
+                  <X id="21" val="1460"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="160"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="13" id="33">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="仮払消費税"/>
+                  <X id="21" val="1634"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="160"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="17" id="34">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="地代家賃"/>
+                  <X id="21" val="1810"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="160"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="21" id="35">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="預り金"/>
+                  <X id="21" val="1984"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="160"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="25" id="36">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="立替金"/>
+                  <X id="21" val="2158"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="160"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="29" id="37">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="長期借入金"/>
+                  <X id="21" val="2334"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="160"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="33" id="38">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="支払利息"/>
+                  <X id="21" val="2508"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="160"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="41" id="39">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="雑給"/>
+                  <X id="21" val="2682"/>
+                  <Y id="22" val="160"/>
+                  <Width id="23" val="160"/>
+                  <Height id="24" val="32"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="44" id="40">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="250"/>
+                  <Y1 id="22" val="198"/>
+                  <X2 id="23" val="3184"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                </PropertyList>
+              </Control>
+            </FormEntry>
+          </TaskForms>
+          <TaskForms>
+            <FormEntry CLSS="1" _last_isn="20" _last_test_id="40" id="3">
+              <PropertyList model="FORM_GUI1">
+                <Model comp="-1" id="1" obj="170"/>
+                <Area id="17" val="N"/>
+                <Width id="23" val="3550"/>
+                <Height id="24" val="50"/>
+                <GridX id="38" val="3"/>
+                <GridY id="39" val="3"/>
+                <Font id="50" val="115"/>
+                <_Comment id="218"/>
+                <FormName id="311" valUnicode="例外名称印刷"/>
+              </PropertyList>
+              <Control PDOD="128" _test_id="30" id="1">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="250"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="20" id="2">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="661"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="28" id="3">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="867"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="26" id="4">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1073"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="29" id="5">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1279"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="24" id="6">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1453"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="1" id="7">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1627"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="4" id="8">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1803"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="8" id="9">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1977"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="12" id="10">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2151"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="16" id="11">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2325"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="3" id="12">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2501"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="8"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="11" id="13">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2675"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="31" id="14">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2849"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="22" id="15">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3044"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="35" id="16">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3239"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="33" id="17">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3434"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="41" id="18">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="14"/>
+                  </Model>
+                  <X id="21" val="2851"/>
+                  <Y id="22" val="8"/>
+                  <Width id="23" val="191"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="14" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="42" id="19">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="16"/>
+                  </Model>
+                  <X id="21" val="3046"/>
+                  <Y id="22" val="8"/>
+                  <Width id="23" val="191"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="16" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="43" id="20">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="18"/>
+                  </Model>
+                  <X id="21" val="3241"/>
+                  <Y id="22" val="8"/>
+                  <Width id="23" val="191"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="18" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+            </FormEntry>
+          </TaskForms>
+          <TaskForms>
+            <FormEntry CLSS="1" _last_isn="35" _last_test_id="70" id="4">
+              <PropertyList model="FORM_GUI1">
+                <Model comp="-1" id="1" obj="170"/>
+                <Area id="17" val="N"/>
+                <Width id="23" val="3550"/>
+                <Height id="24" val="50"/>
+                <GridX id="38" val="3"/>
+                <GridY id="39" val="3"/>
+                <Font id="50" val="115"/>
+                <_Comment id="218"/>
+                <FormName id="311" valUnicode="明細"/>
+              </PropertyList>
+              <Control PDOD="128" _test_id="30" id="1">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="250"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="20" id="2">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="661"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="28" id="3">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="867"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="26" id="4">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1073"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="29" id="5">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1279"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="24" id="6">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1453"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="1" id="7">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1627"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="4" id="8">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1803"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="8" id="9">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1977"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="12" id="10">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2151"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="16" id="11">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2325"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="3" id="12">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2501"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="11" id="13">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2675"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="31" id="14">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2849"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="22" id="15">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3044"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="35" id="16">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3239"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="33" id="17">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3434"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="40" id="18">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="2"/>
+                  </Model>
+                  <X id="21" val="260"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="64"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="2" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="25" id="19">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="22"/>
+                  </Model>
+                  <X id="21" val="334"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="317"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="22" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="5" id="20">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="20"/>
+                  </Model>
+                  <X id="21" val="666"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="191"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="20" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N9CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="21" id="21">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="3"/>
+                  </Model>
+                  <X id="21" val="872"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="191"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="3" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N9CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="13" id="22">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="4"/>
+                  </Model>
+                  <X id="21" val="1078"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="191"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="4" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N9CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="23" id="23">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="5"/>
+                  </Model>
+                  <X id="21" val="1284"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="5" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="17" id="24">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="6"/>
+                  </Model>
+                  <X id="21" val="1458"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="6" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="2" id="25">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="7"/>
+                  </Model>
+                  <X id="21" val="1634"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="7" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="6" id="26">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="8"/>
+                  </Model>
+                  <X id="21" val="1808"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="8" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="10" id="27">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="9"/>
+                  </Model>
+                  <X id="21" val="1982"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="9" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="14" id="28">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="10"/>
+                  </Model>
+                  <X id="21" val="2156"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="10" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="18" id="29">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="11"/>
+                  </Model>
+                  <X id="21" val="2332"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="11" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="7" id="30">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="12"/>
+                  </Model>
+                  <X id="21" val="2506"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="12" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="15" id="31">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="13"/>
+                  </Model>
+                  <X id="21" val="2680"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="13" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="35" id="32">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="15"/>
+                  </Model>
+                  <X id="21" val="2875"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="15" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="37" id="33">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="17"/>
+                  </Model>
+                  <X id="21" val="3070"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="17" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="36" id="34">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="19"/>
+                  </Model>
+                  <X id="21" val="3265"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="19" id="43"/>
+                  <Font id="50" val="139"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="34" id="35">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="250"/>
+                  <Y1 id="22" val="48"/>
+                  <X2 id="23" val="3184"/>
+                  <Color id="51" val="6"/>
+                  <Visible id="61"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+            </FormEntry>
+          </TaskForms>
+          <TaskForms>
+            <FormEntry CLSS="1" _last_isn="35" _last_test_id="70" id="5">
+              <PropertyList model="FORM_GUI1">
+                <Model comp="-1" id="1" obj="170"/>
+                <Area id="17" val="N"/>
+                <Width id="23" val="3550"/>
+                <Height id="24" val="50"/>
+                <GridX id="38" val="3"/>
+                <GridY id="39" val="3"/>
+                <Font id="50" val="115"/>
+                <_Comment id="218"/>
+                <FormName id="311" valUnicode="合計"/>
+              </PropertyList>
+              <Control PDOD="128" _test_id="2" id="1">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="250"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="31" id="2">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="250"/>
+                  <X2 id="23" val="3184"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="14" id="3">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="661"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="24" id="4">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="867"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="21" id="5">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1073"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="6" id="6">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1279"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="28" id="7">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1453"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="20" id="8">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1627"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="23" id="9">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1803"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="10" id="10">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="1977"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="29" id="11">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2151"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="8"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="22" id="12">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2849"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="8"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="34" id="13">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3044"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="8"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="26" id="14">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3239"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="25" id="15">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="3434"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="27" id="16">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2325"/>
+                  <Y1 id="22" val="3"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="8"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="18" id="17">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2501"/>
+                  <Y1 id="22" val="3"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="8"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="19" id="18">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="2675"/>
+                  <Y1 id="22" val="3"/>
+                  <Y2 id="24" val="50"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="8"/>
+                  <LineStyle id="75" val="3"/>
+                </PropertyList>
+              </Control>
+              <Control _test_id="3" id="19">
+                <PropertyList model="CTRL_GUI1_STATIC">
+                  <Text id="19" valUnicode="合計"/>
+                  <X id="21" val="260"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="391"/>
+                  <Height id="24" val="34"/>
+                  <Font id="50" val="115"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <HorizontalAlignment id="65" val="2"/>
+                  <VerticalAlignment id="66" val="2"/>
+                  <LineWidth id="76"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="5" id="20">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="23"/>
+                  </Model>
+                  <X id="21" val="666"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="191"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="23" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N9CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="11" id="21">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="24"/>
+                  </Model>
+                  <X id="21" val="872"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="191"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="24" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N9CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="13" id="22">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="25"/>
+                  </Model>
+                  <X id="21" val="1078"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="191"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="25" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N9CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="15" id="23">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="26"/>
+                  </Model>
+                  <X id="21" val="1284"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="26" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="17" id="24">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="27"/>
+                  </Model>
+                  <X id="21" val="1458"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="27" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="34" id="25">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="28"/>
+                  </Model>
+                  <X id="21" val="1634"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="28" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="1" id="26">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="29"/>
+                  </Model>
+                  <X id="21" val="1807"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="29" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="4" id="27">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="30"/>
+                  </Model>
+                  <X id="21" val="1982"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="30" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="8" id="28">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="31"/>
+                  </Model>
+                  <X id="21" val="2156"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="31" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="12" id="29">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="32"/>
+                  </Model>
+                  <X id="21" val="2332"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="32" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="16" id="30">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="33"/>
+                  </Model>
+                  <X id="21" val="2506"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="33" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="32" id="31">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="34"/>
+                  </Model>
+                  <X id="21" val="2680"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="34" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="33" id="32">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="36"/>
+                  </Model>
+                  <X id="21" val="2875"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="36" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="35" id="33">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="37"/>
+                  </Model>
+                  <X id="21" val="3070"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="37" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="6" _test_id="36" id="34">
+                <PropertyList model="CTRL_GUI1_EDIT">
+                  <Model ID="MODEL_GUI_NI" id="1">
+                    <Var FieldID="38"/>
+                  </Model>
+                  <X id="21" val="3265"/>
+                  <Y id="22" val="10"/>
+                  <Width id="23" val="159"/>
+                  <Height id="24" val="32"/>
+                  <Data FieldID="38" id="43"/>
+                  <Font id="50" val="114"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <Format id="82" valUnicode="N7CZ A"/>
+                  <_Orientation id="143"/>
+                </PropertyList>
+              </Control>
+              <Control PDOD="128" _test_id="35" id="35">
+                <PropertyList model="CTRL_GUI1_LINE">
+                  <X1 id="21" val="250"/>
+                  <Y1 id="22" val="48"/>
+                  <X2 id="23" val="3184"/>
+                  <Color id="51" val="101"/>
+                  <Visible id="61"/>
+                  <StaticType id="70" val="16"/>
+                </PropertyList>
+              </Control>
+            </FormEntry>
+          </TaskForms>
+          <Expressions>
+            <Expression id="1">
+              <ExpSyntax val="SetCrsr (2)"/>
+              <ExpAttribute val="B"/>
+            </Expression>
+            <Expression id="2">
+              <ExpSyntax val="{1,1}"/>
+              <ExpAttribute val="D"/>
+            </Expression>
+            <Expression id="3">
+              <ExpSyntax val="{0,2}"/>
+              <ExpAttribute val="A"/>
+            </Expression>
+            <Expression id="4">
+              <ExpSyntax val="{0,20}+{0,23}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="5">
+              <ExpSyntax val="{0,24}+{0,3}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="6">
+              <ExpSyntax val="{0,25}+{0,4}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="7">
+              <ExpSyntax val="{0,26}+{0,5}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="8">
+              <ExpSyntax val="{0,27}+{0,6}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="9">
+              <ExpSyntax val="{0,28}+{0,7}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="10">
+              <ExpSyntax val="{0,29}+{0,8}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="11">
+              <ExpSyntax val="{0,30}+{0,9}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="12">
+              <ExpSyntax val="{0,31}+{0,10}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="13">
+              <ExpSyntax val="{0,32}+{0,11}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="14">
+              <ExpSyntax val="{0,33}+{0,12}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="15">
+              <ExpSyntax val="{0,34}+{0,13}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="16">
+              <ExpSyntax val="{0,36}+{0,15}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="17">
+              <ExpSyntax val="{0,37}+{0,17}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="18">
+              <ExpSyntax val="{0,38}+{0,19}"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+            <Expression id="19">
+              <ExpSyntax val="{0,15}&lt;>0 OR {0,17}&lt;>0 OR {0,19}&lt;>0"/>
+              <ExpAttribute val="B"/>
+            </Expression>
+            <Expression id="20">
+              <ExpSyntax val="SetCrsr (1)"/>
+              <ExpAttribute val="B"/>
+            </Expression>
+            <Expression id="21">
+              <ExpSyntax val="Date ()"/>
+              <ExpAttribute val="D"/>
+            </Expression>
+            <Expression id="22">
+              <ExpSyntax val="Page (0,1)"/>
+              <ExpAttribute val="N"/>
+            </Expression>
+          </Expressions>
+          <VarRangeInfo Mode="F" VarRangeVeeIsn="1" id="1"/>
+          <VarRangeInfo Mode="T" VarRangeVeeIsn="1" id="2"/>
+        </Task>
+      </Task>
+    </Programs>
+  </ProgramsRepository>
+
+</Application>
